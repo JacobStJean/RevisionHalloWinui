@@ -10,5 +10,7 @@ namespace HalloWinUI.Data.Models
         public CategorieBonbon Categorie { get; set; }
 
         // TODO: Relation avec Maison (un bonbon est proposé par une seule maison)
+        public int MaisonId { get; set; }
+        public Maison Maison { get; set; } = null!;
     }
 }
