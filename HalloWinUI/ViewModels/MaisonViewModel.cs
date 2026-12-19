@@ -1,8 +1,10 @@
 ﻿using HalloWinUI.Data.Models;
+using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace HalloWinUI.ViewModels
 {
-    public class MaisonViewModel : BaseViewModel
+    public class MaisonViewModel : ValidableViewModel
     {
         private readonly Maison _maison;
 
@@ -10,11 +12,22 @@ namespace HalloWinUI.ViewModels
         {
             _maison = maison;
 
+
+            _errors.Add(nameof(Adresse), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(CodePostal), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(Ville), new ObservableCollection<ValidationResult>());
             // TODO: Validations
+
+            Validate(Adresse, nameof(Adresse));
+            Validate(CodePostal, nameof(CodePostal));
+            Validate(Ville, nameof(Ville));
         }
 
         public int Id => _maison.Id;
 
+
+        [Required(ErrorMessage = "L'adresse est requise")]
+        [StringLength(100, MinimumLength = 5, ErrorMessage = "L'adresse doit etre entre 5 et 100 caracteres")]
         public string Adresse
         {
             get => _maison.Adresse;
@@ -23,11 +36,14 @@ namespace HalloWinUI.ViewModels
                 if (_maison.Adresse != value)
                 {
                     _maison.Adresse = value;
+                    Validate(value);
                     RaisePropertyChanged();
                 }
             }
         }
 
+        [Required(ErrorMessage = "Le code postal est requis")]
+        [RegularExpression(@"(?i)^[A-Z]\d[A-Z] ?\d[A-Z]\d$", ErrorMessage = "Le code postal doit respecter le format québécois")]
         public string CodePostal
         {
             get => _maison.CodePostal;
@@ -36,11 +52,14 @@ namespace HalloWinUI.ViewModels
                 if (_maison.CodePostal != value)
                 {
                     _maison.CodePostal = value;
+                    Validate(value);
                     RaisePropertyChanged();
                 }
             }
         }
 
+        [Required(ErrorMessage = "La ville est requise")]
+        [StringLength(50, MinimumLength = 2, ErrorMessage = "La ville doit etre entre 2 et 50 caracteres")]
         public string Ville
         {
             get => _maison.Ville;
@@ -49,6 +68,7 @@ namespace HalloWinUI.ViewModels
                 if (_maison.Ville != value)
                 {
                     _maison.Ville = value;
+                    Validate(value);
                     RaisePropertyChanged();
                 }
             }

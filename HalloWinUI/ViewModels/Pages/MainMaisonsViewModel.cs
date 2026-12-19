@@ -85,7 +85,23 @@ namespace HalloWinUI.ViewModels.Pages
 
         public void AjouterMaison()
         {
-            throw new NotImplementedException();
+            if (!NouvelleMaison.EstValide)
+            {
+                return;
+            }
+
+            Maison maison = new Maison
+            {
+                Adresse = NouvelleMaison.Adresse,
+                CodePostal = NouvelleMaison.CodePostal,
+                Ville = NouvelleMaison.Ville
+            };
+
+            _maisonDataProvider.AjouterMaison(maison);
+
+            ChargerMaisons();
+
+            NouvelleMaison = new MaisonViewModel(new Maison());
         }
 
         public void SupprimerMaison()
