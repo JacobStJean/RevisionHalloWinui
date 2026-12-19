@@ -20,7 +20,18 @@ namespace HalloWinUI.Data.Data
             //        DateVisite = v.DateVisite
             //    })
 
-            throw new NotImplementedException();
+            return _context.Visites
+            .Where(v => v.EnfantId == enfantId)
+            .Select(v => new
+            {
+                Maison = v.Maison,
+                DateVisite = v.DateVisite
+            })
+            .ToList()
+            .Select(v => (v.Maison!, v.DateVisite))
+            .ToList();
+
+
         }
     }
 }
