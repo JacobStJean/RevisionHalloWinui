@@ -1,11 +1,13 @@
 ﻿using HalloWinUI.Data.Models;
 using HalloWinUI.Data.Models.EnumPersonnalises;
 
+
 namespace HalloWinUI.Data.Data
 {
     public class MaisonDataProvider : IMaisonDataProvider
     {
         private readonly HalloWinUIDbContext _context;
+
 
         public MaisonDataProvider(HalloWinUIDbContext context)
         {
@@ -20,7 +22,19 @@ namespace HalloWinUI.Data.Data
         public List<Maison> GetMaisons(FiltreMaisonStatut filtre)
         {
             // TODO: Filtre de maisons fonctionnel
-            return _context.Maisons.ToList();
+
+            if (filtre == FiltreMaisonStatut.Signalees)
+            {
+                return _context.Maisons.Where(m => m.EstSignalee).ToList();
+            }
+            else if (filtre == FiltreMaisonStatut.NonSignalees)
+            {
+                return _context.Maisons.Where(m => !m.EstSignalee).ToList();
+            }
+            else
+            {
+                return _context.Maisons.ToList();
+            }
         }
 
         public void AjouterMaison(Maison maison)
@@ -32,11 +46,29 @@ namespace HalloWinUI.Data.Data
         public void ModifierMaison(Maison maison)
         {
             // TODO: Modification d'une maison
+            Maison? existante = GetMaisonParId(maison.Id);
+
+            if (existante != null)
+            {
+                existante.Adresse = maison.Adresse;
+                existante.CodePostal = maison.CodePostal;
+                existante.Ville = maison.Ville;
+
+
+                _context.SaveChanges();
+            }
+
         }
 
         public void SupprimerMaison(int maisonId)
         {
             // TODO: Suppression d'une maison
+            Maison? maison = _context.Maisons.Find(maisonId);
+            if (maison != null)
+            { 
+                _context.Maisons.Remove(maison);
+                _context.SaveChanges();
+            }
         }
 
         public void MettreAJourSignalement(int maisonId, bool estSignalee)

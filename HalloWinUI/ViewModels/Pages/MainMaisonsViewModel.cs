@@ -106,7 +106,13 @@ namespace HalloWinUI.ViewModels.Pages
 
         public void SupprimerMaison()
         {
-            throw new NotImplementedException();
+            if (MaisonSelectionnee == null)
+            {
+                return;
+            }
+
+            _maisonDataProvider.SupprimerMaison(MaisonSelectionnee.Id);
+            ChargerMaisons();
         }
 
         /// <summary>

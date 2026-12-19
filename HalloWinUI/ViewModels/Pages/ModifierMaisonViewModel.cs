@@ -1,5 +1,6 @@
 ﻿using HalloWinUI.Data.Data;
 using HalloWinUI.Data.Models;
+using Windows.UI.Popups;
 
 namespace HalloWinUI.ViewModels.Pages
 {
@@ -38,7 +39,21 @@ namespace HalloWinUI.ViewModels.Pages
         /// <returns>Vrai si la maison a été modifiée, faux si le formulaire contient des erreurs.</returns>
         public bool Enregistrer()
         {
-            // TODO: Modification d'une maison (seulement si le formulaire est valide)
+
+            if (!MaisonEdit.EstValide)
+            {
+                return false;
+            }
+
+            Maison maison = new Maison
+            {
+                Id = MaisonEdit.Id,
+                Adresse = MaisonEdit.Adresse,
+                CodePostal = MaisonEdit.CodePostal,
+                Ville = MaisonEdit.Ville
+            };
+
+            _maisonDataProvider.ModifierMaison(maison);
 
             return true;
         }
