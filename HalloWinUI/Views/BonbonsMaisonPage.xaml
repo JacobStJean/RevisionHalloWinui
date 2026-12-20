@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HalloWinUI.Views.BonbonsMaisonPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:HalloWinUI.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:HalloWinUI.ViewModels"
+    mc:Ignorable="d">
+    
+
+    <StackPanel Padding="16" Spacing="12">
+
+        <TextBlock Text="Bonbons de la maison"
+               FontSize="28"
+               FontWeight="SemiBold"/>
+
+        <ListView ItemsSource="{x:Bind ViewModel.Bonbons, Mode=OneWay}">
+
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="viewmodels:BonbonViewModel">
+
+                    <StackPanel Spacing="4">
+
+                        <TextBlock Text="{x:Bind Nom}"/>
+                        <TextBlock Text="{x:Bind Quantite}"/>
+                        <TextBlock Text="{x:Bind Categorie}"/>
+
+                    </StackPanel>
+
+                </DataTemplate>
+            </ListView.ItemTemplate>
+
+        </ListView>
+
+    </StackPanel>
+</Page>

@@ -1,5 +1,6 @@
 ﻿using HalloWinUI.Data;
 using HalloWinUI.Data.Data;
+using HalloWinUI.Data.Models;
 using HalloWinUI.ViewModels;
 using HalloWinUI.ViewModels.Pages;
 using Microsoft.UI.Xaml;
@@ -87,6 +88,13 @@ namespace HalloWinUI.Views
             if (sender is Button bouton && bouton.DataContext is MaisonViewModel maison)
             {
                 Frame.Navigate(typeof(ModifierMaisonPage), maison);
+            }
+        }
+        private void btnVoirBonbons_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button bouton && bouton.DataContext is MaisonViewModel maison)
+            {
+                Frame.Navigate(typeof(BonbonsMaisonPage), maison.Id);
             }
         }
     }
