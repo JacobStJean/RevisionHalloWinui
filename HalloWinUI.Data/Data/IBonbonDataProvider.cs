@@ -8,5 +8,10 @@ namespace HalloWinUI.Data.Data
     public interface IBonbonDataProvider
     {
         List<Bonbon> GetBonbons(int maisonId);
+    
+
+        int GetQuantiteTotaleBonbons(int maisonId);
+
+
     }
 }

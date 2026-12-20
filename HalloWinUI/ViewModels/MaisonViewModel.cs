@@ -99,5 +99,19 @@ namespace HalloWinUI.ViewModels
         public string StatutCouleur => _maison.EstSignalee ? "#C42B1C" : "#0F7B0F";
 
         // TODO: Quantité totale de bonbons de la maison (affichée sur la carte)
+        private int _quantiteTotaleBonbons;
+
+        public int QuantiteTotaleBonbons
+        {
+            get => _quantiteTotaleBonbons;
+            set
+            {
+                if (_quantiteTotaleBonbons != value)
+                {
+                    _quantiteTotaleBonbons = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
     }
 }

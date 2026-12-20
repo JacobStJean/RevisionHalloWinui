@@ -22,5 +22,10 @@ namespace HalloWinUI.Data.Data
                 .Where(b => b.MaisonId == maisonId)
                 .ToList();
         }
+
+        public int GetQuantiteTotaleBonbons(int maisonId)
+        {
+            return _context.Bonbons.Where(b => b.MaisonId == maisonId).Sum(b => b.Quantite);
+        }
     }
 }
