@@ -12,6 +12,6 @@ namespace HalloWinUI.Data.Data
 
         int GetQuantiteTotaleBonbons(int maisonId);
 
-
+        void SupprimerBonbon(int bonbonId);
     }
 }

@@ -26,6 +26,10 @@
                         <TextBlock Text="{x:Bind Nom}"/>
                         <TextBlock Text="{x:Bind Quantite}"/>
                         <TextBlock Text="{x:Bind Categorie}"/>
+                        <Button
+                            Click="btnSupprimerBonbon_Click"
+                            Content="supprimer"
+                            Style="{StaticResource AccentButtonStyle}" />
 
                     </StackPanel>
 

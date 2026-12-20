@@ -47,5 +47,13 @@ namespace HalloWinUI.Views
                 ViewModel.ChargerBonbons(maisonId);
             }
         }
+
+        private void btnSupprimerBonbon_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button bouton && bouton.DataContext is BonbonViewModel bonbon)
+            {
+                ViewModel.SupprimerBonbon(bonbon);
+            }
+        }
     }
 }
