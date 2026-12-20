@@ -22,7 +22,9 @@ namespace HalloWinUI.Views
         public MaisonsPage()
         {
             _context = new HalloWinUIDbContext();
-            ViewModel = new MainMaisonsViewModel(new MaisonDataProvider(_context));
+            ViewModel = new MainMaisonsViewModel(
+                new MaisonDataProvider(_context),
+                new BonbonDataProvider(_context));
 
             InitializeComponent();
         }

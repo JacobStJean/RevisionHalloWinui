@@ -11,6 +11,7 @@ namespace HalloWinUI.ViewModels.Pages
     public class MainMaisonsViewModel : BaseViewModel
     {
         private readonly IMaisonDataProvider _maisonDataProvider;
+        private readonly IBonbonDataProvider _bonbonDataProvider;
 
         public ObservableCollection<MaisonViewModel> Maisons { get; } = new ObservableCollection<MaisonViewModel>();
 
@@ -65,10 +66,12 @@ namespace HalloWinUI.ViewModels.Pages
             }
         }
 
-        public MainMaisonsViewModel(IMaisonDataProvider maisonDataProvider)
+        public MainMaisonsViewModel(IMaisonDataProvider maisonDataProvider, IBonbonDataProvider bonbonDataProvider)
         {
             _maisonDataProvider = maisonDataProvider;
             _nouvelleMaison = new MaisonViewModel(new Maison());
+
+            _bonbonDataProvider = bonbonDataProvider;
         }
 
         public void ChargerMaisons()
@@ -79,7 +82,9 @@ namespace HalloWinUI.ViewModels.Pages
             foreach (Maison maison in maisons)
             {
                 // TODO: Quantité totale de bonbons de la maison
-                Maisons.Add(new MaisonViewModel(maison));
+                MaisonViewModel maisonVM = new MaisonViewModel(maison);
+                maisonVM.QuantiteTotaleBonbons = _bonbonDataProvider.GetQuantiteTotaleBonbons(maison.Id);
+                Maisons.Add(maisonVM);
             }
         }
 

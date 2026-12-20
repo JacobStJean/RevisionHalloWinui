@@ -168,6 +168,12 @@
                                     Click="chkSignaler_Click"
                                     Content="Signaler"
                                     IsChecked="{x:Bind EstSignalee, Mode=TwoWay}" />
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <TextBlock Text="Total de bonbons :"/>
+                                    <TextBlock
+                                        FontWeight="SemiBold"
+                                        Text="{x:Bind QuantiteTotaleBonbons, Mode=OneWay}"/>
+                                </StackPanel>
                             </StackPanel>
 
                             <!--  8 entre les boutons  -->
