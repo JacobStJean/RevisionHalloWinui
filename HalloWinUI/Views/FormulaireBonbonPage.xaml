@@ -14,9 +14,15 @@
                FontSize="28"
                FontWeight="SemiBold"/>
 
-        <TextBox Header="Nom"  Text="{x:Bind ViewModel.BonbonEdit.Nom, Mode=TwoWay}"/>
+        <TextBox Header="Nom"  Text="{x:Bind ViewModel.BonbonEdit.Nom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <ItemsView
+            Foreground="{StaticResource CouleurErreurBrush}"
+            ItemsSource="{x:Bind ViewModel.BonbonEdit.GetErrors('Nom'), Mode=OneWay}"/>
 
-        <NumberBox Header="Quantité" Value="{x:Bind ViewModel.BonbonEdit.Quantite, Mode=TwoWay}"/>
+        <NumberBox Header="Quantité" Value="{x:Bind ViewModel.BonbonEdit.Quantite, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <ItemsView
+            Foreground="{StaticResource CouleurErreurBrush}"
+            ItemsSource="{x:Bind ViewModel.BonbonEdit.GetErrors('Quantite'), Mode=OneWay}"/>
 
         <ComboBox
             Header="Catégorie"
