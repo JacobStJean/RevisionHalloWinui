@@ -37,5 +37,25 @@ namespace HalloWinUI.Data.Data
                 _context.SaveChanges();
             }
         }
+
+        public void AjouterBonbon(Bonbon bonbon)
+        {
+            _context.Bonbons.Add(bonbon);
+            _context.SaveChanges();
+        }
+
+        public void ModifierBonbon(Bonbon bonbon)
+        {
+            Bonbon? bonbonExistant = _context.Bonbons.Find(bonbon.Id);
+
+            if (bonbonExistant != null)
+            {
+                bonbonExistant.Nom = bonbon.Nom;
+                bonbonExistant.Quantite = bonbon.Quantite;
+                bonbonExistant.Categorie = bonbon.Categorie;
+
+                _context.SaveChanges();
+            }
+        }
     }
 }

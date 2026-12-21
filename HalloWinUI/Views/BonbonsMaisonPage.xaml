@@ -30,6 +30,10 @@
                             Click="btnSupprimerBonbon_Click"
                             Content="supprimer"
                             Style="{StaticResource AccentButtonStyle}" />
+                        <Button Content="Ajouter un bonbon"
+                            Click="btnAjouterBonbon_Click"/>
+                        <Button Content="Modifier"
+                            Click="btnModifierBonbon_Click"/>
 
                     </StackPanel>
 

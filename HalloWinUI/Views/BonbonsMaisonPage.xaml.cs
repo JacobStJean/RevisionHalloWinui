@@ -29,6 +29,8 @@ namespace HalloWinUI.Views
     {
         private readonly HalloWinUIDbContext _context;
 
+        private int _maisonId;
+
         public BonbonsMaisonViewModel ViewModel { get; }
 
         public BonbonsMaisonPage()
@@ -44,6 +46,7 @@ namespace HalloWinUI.Views
 
             if (e.Parameter is int maisonId)
             {
+                _maisonId = maisonId;
                 ViewModel.ChargerBonbons(maisonId);
             }
         }
@@ -53,6 +56,19 @@ namespace HalloWinUI.Views
             if (sender is Button bouton && bouton.DataContext is BonbonViewModel bonbon)
             {
                 ViewModel.SupprimerBonbon(bonbon);
+            }
+        }
+
+        private void btnAjouterBonbon_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(FormulaireBonbonPage), _maisonId);
+        }
+
+        private void btnModifierBonbon_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button bouton && bouton.DataContext is BonbonViewModel bonbon)
+            {
+                Frame.Navigate(typeof(FormulaireBonbonPage), bonbon);
             }
         }
     }
